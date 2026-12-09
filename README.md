@@ -49,6 +49,79 @@
 
 ``````
 # Program:
+
+from collections import defaultdict
+import networkx as nx
+import matplotlib.pyplot as plt
+
+def a_star(graph, heuristic, start, goal):
+    open_set = {start}
+    closed_set = set()
+    g = {start: 0}
+    parent = {start: None}
+
+    while open_set:
+        current = min(open_set, key=lambda node: g[node] + heuristic[node])
+
+        if current == goal:
+            path = []
+            while current is not None:
+                path.append(current)
+                current = parent[current]
+
+            path.reverse()
+            print("\nShortest Path :", " -> ".join(path))
+            print("Total Cost :", g[goal])
+            return path
+
+        open_set.remove(current)
+        closed_set.add(current)
+
+        for neighbour, cost in graph[current]:
+            if neighbour in closed_set:
+                continue
+
+            new_cost = g[current] + cost
+ if neighbour not in open_set:
+            elif new_cost >= g.get(neighbour, float('inf')):
+                continue
+
+            g[neighbour] = new_cost
+            parent[neighbour] = current
+
+    print("Path does not exist!")
+    return None
+
+
+graph = defaultdict(list)
+G = nx.Graph()
+
+n, e = map(int, input("Enter number of nodes and edges: ").split())
+
+print("\nEnter the edges (u v cost):")
+
+for i in range(e):
+    u, v, cost = input(f"Edge {i+1}: ").split()
+    cost = int(cost)
+
+    graph[u].append((v, cost))
+    graph[v].append((u, cost))
+    G.add_edge(u, v, weight=cost)
+
+print("\nAdjacency List")
+
+for node in graph:
+    print(node, "->", graph[node])
+
+heuristic = {}
+
+print("\nEnter Heuristic Values")
+
+for i in range(n):
+    node, h = input(f"{i+1}. Node Heuristic: ").split()
+    heuristic[node] = int(h)
+
+print("\nHeuristic Values")
 print(heuristic)
 
 # Draw Original Graph
@@ -62,7 +135,6 @@ nx.draw_networkx_edges(G, pos, width=2)
 
 edge_labels = nx.get_edge_attributes(G, 'weight')
 nx.draw_networkx_edge_labels(G, pos, edge_labels=edge_labels)
-
 plt.title("Original Graph")
 plt.axis("off")
 plt.show()
@@ -109,6 +181,36 @@ else:
         plt.show()
 ```
 
+
+
+
+<h2>Sample Input</h2>
+<hr>
+
+Enter number of nodes and edges: 6 7
+
+Enter the edges (u v cost):
+Edge 1: A B 4
+Edge 2: A C 3
+Edge 3: B D 5
+Edge 4: C D 2
+Edge 5: C E 6
+Edge 6: D G 4
+Edge 7: E G 2
+
+<hr>
+<h2>Sample Output</h2>
+<hr>
+
+Adjacency List
+A -> [('B', 4), ('C', 3)]
+B -> [('A', 4), ('D', 5)]
+C -> [('A', 3), ('D', 2), ('E', 6)]
+D -> [('B', 5), ('C', 2), ('G', 4)]
+E -> [('C', 6), ('G', 2)]
+G -> [('D', 4), ('E', 2)]
+
+
 <hr>
 <h2>Sample Graph I</h2>
 <hr>
@@ -118,32 +220,19 @@ else:
 <hr>
 <h2>Sample Input</h2>
 <hr>
-10 14 <br>
-A B 6 <br>
-A F 3 <br>
-B D 2 <br>
-B C 3 <br>
-C D 1 <br>
-C E 5 <br>
-D E 8 <br>
-E I 5 <br>
-E J 5 <br>
-F G 1 <br>
-G I 3 <br>
-I J 3 <br>
-F H 7 <br>
-I H 2 <br>
-A 10 <br>
-B 8 <br>
-C 5 <br>
-D 7 <br>
-E 3 <br>
-F 6 <br>
-G 5 <br>
-H 3 <br>
-I 1 <br>
-J 0 <br>
+Enter Heuristic Values
+1. Node Heuristic: A 7
+2. Node Heuristic: B 6
+3. Node Heuristic: C 4
+4. Node Heuristic: D 2
+5. Node Heuristic: E 1
+6. Node Heuristic: G 0
 <hr>
+<h2>Sample Output</h2>
+<hr>
+
+Heuristic Values
+{'A': 7, 'B': 6, 'C': 4, 'D': 2, 'E': 1, 'G': 0}
 <h2>Sample Output</h2>
 <hr>
 Path found: ['A', 'F', 'G', 'I', 'J']
