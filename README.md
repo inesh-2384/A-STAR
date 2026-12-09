@@ -1,6 +1,5 @@
 <h1>ExpNo 4 : Implement A* search algorithm for a Graph</h1> 
-<h3>Name:       </h3>
-<h3>Register Number:           </h3>
+
 <H3>Aim:</H3>
 <p>To ImplementA * Search algorithm for a Graph using Python 3.</p>
 <H3>Algorithm:</H3>
@@ -49,6 +48,66 @@
     end (while loop)
 
 ``````
+# Program:
+print(heuristic)
+
+# Draw Original Graph
+plt.figure(figsize=(8, 6))
+
+pos = nx.spring_layout(G, seed=20)
+
+nx.draw_networkx_nodes(G, pos, node_color="skyblue", node_size=1800)
+nx.draw_networkx_labels(G, pos, font_size=12, font_weight="bold")
+nx.draw_networkx_edges(G, pos, width=2)
+
+edge_labels = nx.get_edge_attributes(G, 'weight')
+nx.draw_networkx_edge_labels(G, pos, edge_labels=edge_labels)
+
+plt.title("Original Graph")
+plt.axis("off")
+plt.show()
+
+start = input("\nEnter Start Node: ")
+goal = input("Enter Goal Node: ")
+
+if start not in graph:
+    print("Invalid Start Node!")
+
+elif goal not in graph:
+    print("Invalid Goal Node!")
+
+else:
+    shortest_path = a_star(graph, heuristic, start, goal)
+
+    if shortest_path:
+        # Highlight Shortest Path
+        path_edges = []
+
+        for i in range(len(shortest_path) - 1):
+            path_edges.append((shortest_path[i], shortest_path[i + 1]))
+
+        plt.figure(figsize=(8, 6))
+
+        nx.draw_networkx_nodes(G, pos, node_color="skyblue", node_size=1800)
+        nx.draw_networkx_labels(G, pos, font_size=12, font_weight="bold")
+
+        # Draw All Edges
+        nx.draw_networkx_edges(G, pos, edge_color="gray", width=2)
+
+        # Highlight Shortest Path
+        nx.draw_networkx_edges(
+            G, pos,
+            edgelist=path_edges,
+            edge_color="red",
+            width=4
+        )
+
+        nx.draw_networkx_edge_labels(G, pos, edge_labels=edge_labels)
+
+        plt.title("Shortest Path Highlighted (Red)")
+        plt.axis("off")
+        plt.show()
+```
 
 <hr>
 <h2>Sample Graph I</h2>
@@ -100,20 +159,24 @@ Path found: ['A', 'F', 'G', 'I', 'J']
 <hr>
 <h2>Sample Input</h2>
 <hr>
-6 6 <br>
-A B 2 <br>
-B C 1 <br>
-A E 3 <br>
-B G 9 <br>
-E D 6 <br>
-D G 1 <br>
-A 11 <br>
-B 6 <br>
-C 99 <br>
-E 7 <br>
-D 1 <br>
-G 0 <br>
+Enter Heuristic Values
+1. Node Heuristic: A 7
+2. Node Heuristic: B 6
+3. Node Heuristic: C 4
+4. Node Heuristic: D 2
+5. Node Heuristic: E 1
+6. Node Heuristic: G 0
 <hr>
 <h2>Sample Output</h2>
 <hr>
-Path found: ['A', 'E', 'D', 'G']
+
+Heuristic Values
+{'A': 7, 'B': 6, 'C': 4, 'D': 2, 'E': 1, 'G': 0}
+
+# Output:
+<img width="1259" height="436" alt="Screenshot 2026-12-09 135648" src="https://github.com/user-attachments/assets/09d22364-7dc1-441f-a0a0-4e210c9953f0" />
+<img width="1034" height="613" alt="Screenshot 2026-12-09 135723" src="https://github.com/user-attachments/assets/e6ecc7c3-8539-4a5b-b504-8c97c0e6726b" />
+<img width="1048" height="723" alt="Screenshot 2026-12-09 135715" src="https://github.com/user-attachments/assets/fa873987-23bf-48f1-a22a-943f8fe8042e" />
+
+# Result:
+Thus  Implemented  Search algorithm for a Graph using Python 3
